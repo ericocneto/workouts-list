@@ -1,4 +1,5 @@
 import fastify from 'fastify'
+import fastifyCors from '@fastify/cors'
 import fastifyJwt from '@fastify/jwt'
 import { Prisma } from '@prisma/client'
 import { ZodError } from 'zod'
@@ -13,6 +14,10 @@ import { workoutsRoutes } from './http/routes/workouts.js'
 
 export async function buildApp() {
   const app = fastify({ logger: true })
+
+  await app.register(fastifyCors, {
+    origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
+  })
 
   await app.register(fastifyJwt, {
     secret: process.env.JWT_SECRET ?? 'teste',
