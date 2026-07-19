@@ -1,0 +1,22 @@
+.navbar {
+  display: flex;
+  height: 3.5rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+}
+
+.link {
+  transition: color 150ms ease;
+}
+
+.link:hover {
+  color: var(--foreground);
+}
