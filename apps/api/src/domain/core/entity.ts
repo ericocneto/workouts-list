@@ -1,9 +1,15 @@
-import { UniqueEntityId } from "./utils/UniqueEntityId.js\"
+import { UniqueEntityId } from './unique-entity-id.js'
 
-export class Entity {
-    public id: string
+export abstract class Entity<Props> {
+  protected readonly _id: UniqueEntityId
+  protected props: Props
 
-    constructor(id:string) {
-        this.id = id ?? new UniqueEntityId()
-    }
+  constructor(props: Props, id?: UniqueEntityId) {
+    this.props = props
+    this._id = id ?? new UniqueEntityId()
+  }
+
+  get id(): string {
+    return this._id.toString()
+  }
 }
