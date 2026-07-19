@@ -10,16 +10,34 @@
 .weekday {
   display: flex;
   min-height: 2.25rem;
-  align-items: center;
-  justify-content: center;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--card);
   color: var(--muted-foreground);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.weekdayButton {
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1;
-  cursor: pointer;
+}
+
+.weekdayButton:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.selected {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 @media (max-width: 30rem) {
@@ -29,6 +47,9 @@
 
   .weekday {
     min-height: 2rem;
+  }
+
+  .weekdayButton {
     font-size: 0.6875rem;
   }
 }
