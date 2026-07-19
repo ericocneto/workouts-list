@@ -4,13 +4,22 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import SelectWeekDay from '@/components/SelectWeekDay'
+import Navbar from '@/components/Navbar'
 
 export default function Home() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    
+    const data = {title, description}
+
+    const respnse = await fetch("http://localhost:3333/workouts", {
+      method: "POST",
+      body: JSON.stringify(data)
+    })
+
 
     console.log({
       title: title,
@@ -19,7 +28,9 @@ export default function Home() {
   }
 
   return (
-    <div className="flex h-screen w-screen items-center justify-center">
+    <div className='w-screen h-screen flex flex-col justify-baseline'>
+      <Navbar/>
+    <div className="flex h-full w-full items-center justify-center">
       <form
         className="flex w-96 flex-col gap-4"
         onSubmit={handleSubmit}
@@ -34,7 +45,7 @@ export default function Home() {
         <Input
           type="text"
           placeholder="description (optional)"
-          value={title}
+          value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
         <div><SelectWeekDay/></div>
@@ -42,6 +53,7 @@ export default function Home() {
           create
         </Button>
       </form>
+    </div>
     </div>
   )
 }

@@ -1,55 +1,57 @@
 .weekdays {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .weekday {
-  display: flex;
-  min-height: 2.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  color: var(--muted-foreground);
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    display: flex;
+    min-height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--muted-foreground);
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
 }
 
 .weekdayButton {
-  width: 100%;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
 }
 
 .weekdayButton:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
 }
 
 .selected {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--primary-foreground);
+    background: oklch(44.953% 0.00005 271.152);
+    color: var(--primary-foreground);
 }
 
 @media (max-width: 30rem) {
-  .weekdays {
-    gap: 0.25rem;
-  }
+    .weekdays {
+        gap: 0.25rem;
+    }
 
-  .weekday {
-    min-height: 2rem;
-  }
+    .weekday {
+        min-height: 2rem;
+    }
 
-  .weekdayButton {
-    font-size: 0.6875rem;
-  }
+    .weekdayButton {
+        font-size: 0.6875rem;
+    }
 }
